@@ -5,6 +5,7 @@
 ## [0.3.0] - 2026-12-16
 
 - Bei geplanter Debian-Installation ohne Swap die Rückfrage des Partitionierers beantworten.
+- Bei delegierter Gastprüfung den Python-Interpreter des Gastes separat ermitteln.
 - Bei ISO-Uploads den ausführenden Knoten aus der Proxmox-Task-ID übernehmen.
 - NUMA über den booleschen Schalter von community.proxmox aktivieren.
 

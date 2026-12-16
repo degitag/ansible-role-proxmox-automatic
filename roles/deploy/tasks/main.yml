@@ -85,6 +85,7 @@
     vars:
       _proxmox_config: "{{ hostvars[inventory_hostname]['_proxmox_config'] }}"
       ansible_connection: ssh
+      ansible_python_interpreter: auto_silent
       ansible_user: "{{ hostvars[inventory_hostname]['_proxmox_config'].guest.ssh_user }}"
       ansible_port: "{{ hostvars[inventory_hostname]['_proxmox_config'].guest.port }}"
     when:
