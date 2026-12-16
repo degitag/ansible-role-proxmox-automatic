@@ -23,7 +23,7 @@ Zusätzlich konfiguriert die eigenständige Rolle [`degitag.proxmox.metric_serve
 ## Plattformen und Laufzeit
 
 - Controller: Python 3.12, ansible-core ab 2.20.10 bis einschließlich 2.21, `requests`, `xorriso` und für die Debian-Bootmenü-Anpassung `perl`.
-- Collections aus `requirements.yml`; für die Community-Proxmox-Module zusätzlich `proxmoxer` im Python-Interpreter des Controllers.
+- Collections aus `requirements.yml`; für die Community-Proxmox-Module zusätzlich `proxmoxer>=2.3,<3` im Python-Interpreter des Controllers.
 - Rocky-Backend: vorbereitetes Haupt-ISO auf Proxmox, das `ks.cfg` von der zweiten CD lädt. Die Collection baut die Konfigurations-CD.
 - Debian-Backend: lokales Debian-13-AMD64-ISO. Der Remaster übernimmt BIOS-/EFI-Bootmetadaten des Originals.
 - ISO- und VM-Storage, Bridge, API-Berechtigungen, DNS/Mirror-Erreichbarkeit und ein SSH-Schlüssel für den Bootstrap-Benutzer sowie eine geklärte SSH-Hostkey-Vertrauensstellung für neue Gäste.

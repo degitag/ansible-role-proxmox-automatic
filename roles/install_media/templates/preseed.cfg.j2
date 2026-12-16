@@ -134,6 +134,10 @@ d-i partman-lvm/confirm_nooverwrite boolean true
 d-i partman-auto/expert_recipe string {{ _proxmox_config.legacy.debian_partition_recipe_override }}
 {% else %}
 d-i partman-auto/choose_recipe select proxmox-auto
+{% set planned_lvs = _proxmox_config.legacy.storage_config | map(attribute='vg', default=[]) | flatten | map(attribute='lv', default=[]) | flatten %}
+{% if not (planned_lvs | selectattr('mount', 'equalto', 'swap') | list) %}
+d-i partman-basicfilesystems/no_swap boolean false
+{% endif %}
 d-i partman-auto/expert_recipe string                         \
       proxmox-auto ::                                        \
 {%   for partition in primary_storage.partitions | default([]) %}

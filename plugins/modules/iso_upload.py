@@ -2,6 +2,7 @@
 """Content-addressed media upload with task completion and check mode."""
 import hashlib
 import os
+import re
 from ansible.module_utils.basic import AnsibleModule
 from ansible_collections.degitag.proxmox.plugins.module_utils.api import AUTH_SPEC, ProxmoxAPI, segment
 
@@ -84,7 +85,11 @@ def main():
             upid = api.request('POST', base + '/upload', {'content': 'iso'},
                                {'filename': (p['name'], media, 'application/octet-stream')})
         if upid:
-            api.wait(p['node'], upid, p['timeout'])
+            # Shared storage uploads may run on the API entry node.
+            match = re.match(r'^UPID:([A-Za-z0-9._-]+):', upid)
+            if not match:
+                raise ValueError('Invalid Proxmox upload task identifier')
+            api.wait(match.group(1), upid, p['timeout'])
         module.exit_json(changed=True, volid=volid)
     except (RuntimeError, OSError, ValueError) as exc:
         module.fail_json(msg=str(exc))

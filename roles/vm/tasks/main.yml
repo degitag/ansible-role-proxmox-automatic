@@ -29,7 +29,7 @@
     cores: "{{ _proxmox_config.vm.hardware.cores }}"
     memory: "{{ _proxmox_config.vm.hardware.memory }}"
     sockets: "{{ _proxmox_config.vm.hardware.sockets }}"
-    numa: "{{ _proxmox_config.vm.hardware.numa }}"
+    numa_enabled: "{{ _proxmox_config.vm.hardware.numa }}"
     cpu: "{{ _proxmox_config.vm.hardware.cpu }}"
     machine: "{{ _proxmox_config.vm.hardware.machine }}"
     bios: "{{ _proxmox_config.vm.hardware.bios }}"

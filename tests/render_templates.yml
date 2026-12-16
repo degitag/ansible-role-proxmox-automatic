@@ -248,6 +248,7 @@
       - "'d-i debian-installer/locale string en_US.UTF-8' in preseed_content"
       - "'d-i mirror/http/hostname string deb.debian.org' in preseed_content"
       - "'d-i partman-auto/disk string /dev/vda' in preseed_content"
+      - "'partman-basicfilesystems/no_swap' not in preseed_content"
       - "preseed_content is search('(?m)^d-i partman-auto/disk string /dev/vda$')"
       - "preseed_content is search('(?m)^d-i partman-auto/method string lvm$')"
       - "'d-i preseed/late_command string' in preseed_content"
@@ -293,10 +294,6 @@
             mount: /var/log
             size: 4096
             fstype: xfs
-          - name: swap
-            mount: swap
-            size: 2048
-            fstype: swap
       - name: virtio1
         size: "100"
         disk: vdb
@@ -331,6 +328,7 @@
   - name: Assert Debian preseed additional disk content
     ansible.builtin.assert:
       that:
+      - "'d-i partman-basicfilesystems/no_swap boolean false' in preseed_content"
       - "'d-i partman-auto/disk string /dev/vda /dev/vdb' in preseed_content"
       - "'method{ lvm } device{ /dev/vdb } vg_name{ content }' in preseed_content"
       - "'$lvmok{ } in_vg{ content } lv_name{ prometheus } method{ format } format{ } use_filesystem{ } filesystem{ xfs } mountpoint{ /var/lib/prometheus }' in preseed_content"

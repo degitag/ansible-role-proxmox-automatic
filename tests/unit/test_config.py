@@ -127,3 +127,13 @@ class ConfigTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_vm_creation_uses_boolean_numa_switch():
+    from pathlib import Path
+    import yaml
+    tasks = yaml.safe_load((Path(__file__).resolve().parents[2] / 'roles/vm/tasks/main.yml').read_text())
+    create = next(t['community.proxmox.proxmox_kvm'] for t in tasks
+                  if t.get('community.proxmox.proxmox_kvm', {}).get('state') == 'present')
+    assert create['numa_enabled'] == '{{ _proxmox_config.vm.hardware.numa }}'
+    assert 'numa' not in create
