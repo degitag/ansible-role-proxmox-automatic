@@ -44,7 +44,7 @@ class API:
         self.writes.append((method, path))
         self.upload_stream = files['filename'][1]
         self.uploaded = self.upload_stream.read()
-        return 'UPID:test'
+        return 'UPID:pve02:123:imgcopy:'
 
     def wait(self, *args):
         self.waited.append(args)
@@ -71,7 +71,13 @@ class UploadTests(unittest.TestCase):
         self.assertTrue(result['changed'])
         self.assertEqual(api.uploaded, b'installer-fixture')
         self.assertTrue(api.upload_stream.closed)
-        self.assertEqual(api.waited, [('pve01', 'UPID:test', 600)])
+        self.assertEqual(api.waited, [('pve02', 'UPID:pve02:123:imgcopy:', 600)])
+
+    def test_invalid_task_node_fails_closed(self):
+        api = API()
+        with patch.object(api, 'request', return_value='UPID:bad/node:123:'):
+            self.assertTrue(self.execute(Module(self.path), api)['failed'])
+        self.assertEqual(api.waited, [])
 
     def test_existing_fingerprint_is_reused(self):
         module = Module(self.path)

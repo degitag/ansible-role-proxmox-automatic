@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16
+
+- Bei geplanter Debian-Installation ohne Swap die Rückfrage des Partitionierers beantworten.
+- Bei delegierter Gastprüfung den Python-Interpreter des Gastes separat ermitteln.
+- Bei ISO-Uploads den ausführenden Knoten aus der Proxmox-Task-ID übernehmen.
+- NUMA über den booleschen Schalter von community.proxmox aktivieren.
+
 - Eigenständige Rolle zur lesenden Prüfung von Proxmox-Mitgliedschaft und Quorum sowie zum Bootstrap neuer Proxmox-Cluster.
 - Clusterweiter Standard für verschlüsselte Migrationen über ein geprüftes Netz.
 - Ceph-Einstieg für Paketinstallation, IPv6-Netzprüfung und Monitor-/Manager-Dienste sowie OSDs und replizierten RBD-Storage.
